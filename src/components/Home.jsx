@@ -1,8 +1,16 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
+import { fetchUsers } from '../redux/UserSlice'
 
 const Home = () => {
   //my-3 margin verticale de 3
+      const {list : users, status, error} = useSelector((state) => state.users)
+      const dispatch = useDispatch()
+      useEffect(() => {
+       if(status ==="idle")
+       dispatch(fetchUsers())//defuser l'action fetchUsers pour recuperer les utilisateurs de l'api 
+      }, [status])
       
   return (
     <div className='container'>
@@ -19,17 +27,21 @@ const Home = () => {
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>1</td>
-            <td>John</td>
-            <td>john@example.com</td>
+          {users.map((user) => (
+            <tr key={user.id}>
+            <td>{user.id}</td>
+            <td>{user.name}</td>
+            <td>{user.email}</td>
            
             <td>
-              <Link to='/edit/1' className='btn btn-primary btn-sm'>modifer</Link>
+              <Link to={`/edit/${user.id}`} className='btn btn-primary btn-sm'>modifer</Link>
               <button className='btn btn-danger btn-sm' onClick=''>supprimer</button>
             </td>
 
           </tr>
+        
+        ))}
+      
         </tbody>
       </table>
     </div>

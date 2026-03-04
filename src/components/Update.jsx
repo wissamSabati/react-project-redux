@@ -1,6 +1,8 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 const Update = () => {
+  const [Uname, setname] = useState("")
+  const [Uemail, setemail] = useState("")
   return (
       <div className='d-flex w-100 vh-100 justify-content-center align-items-center'>
       <div className='w-100 border bg-secondary p-5'>
@@ -11,9 +13,10 @@ const Update = () => {
             <input 
             type='text' 
             name='name'
-            value=""
+            value={Uname}
             placeholder='Entrer le nom' 
             className='form-control' required
+            onChange={(e)=>setname(e.target.value)}
             />
           </div>
 
@@ -22,9 +25,10 @@ const Update = () => {
             <input 
             type='text' 
             name='email'
-            value=""
+            value={Uemail}
             placeholder='Entrer email' 
             className='form-control' required
+            onChange={(e)=>setemail(e.target.value)}
             />
           </div>
           <br/>
