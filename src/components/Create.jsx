@@ -8,7 +8,8 @@ const Create = () => {
   const [Cemail, setemail] = useState("")
   const dispatch = useDispatch()//pour envoyer une action vers le store
   const navigate = useNavigate()//pour naviguer vers une autre page apres l'ajout de l'utilisateur  
-  const handlesubmit = () => {
+  const handlesubmit = (e) => {
+    e.preventDefault()//pour empecher le comportement par defaut du formulaire qui est de recharger la page
     //dispatch l'action d'ajout de l'utilisateur vers le store
     dispatch(addUsers({name:Cname,email:Cemail}))
     navigate("/")//rediriger vers la page d'accueil apres l'ajout de l'utilisateur

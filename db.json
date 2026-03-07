@@ -1,11 +1,6 @@
 {
   "users": [
     {
-      "id": "1",
-      "name": "wissam",
-      "email": "wissam@gmail.com"
-    },
-    {
       "id": "2",
       "name": "Jane Smith",
       "email": "jane.smith@example.com"
@@ -16,19 +11,9 @@
       "email": "wiss @gmail.com"
     },
     {
-      "id": "8d98",
-      "name": "KJ",
-      "email": "user@gmail.com"
-    },
-    {
-      "id": "e25a",
-      "name": "t-t",
-      "email": "sabatiwissam@gmail.com"
-    },
-    {
-      "id": "81e2",
-      "name": "ccf",
-      "email": "sabatiwissam@gmail.com"
+      "id": "44fd",
+      "name": "utilisateur",
+      "email": "utilisateur"
     }
   ]
 }
